@@ -1,0 +1,53 @@
+'use client';
+import { useEffect, useRef } from 'react';
+
+export default function Geser({ children, speed = 0.6 }) {
+  const box = useRef(null);
+  const s = useRef({ hold: false, hover: false, x: null, left: 0, moved: false });
+
+  useEffect(() => {
+    const el = box.current;
+    const auto = !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    let pos = 0, id;
+    const tick = () => {
+      const o = s.current, half = el.scrollWidth / 2;
+      if (auto && !o.hold && !o.hover) {
+        pos = (pos + speed) % half;
+        el.scrollLeft = pos;
+      } else pos = el.scrollLeft;
+      id = requestAnimationFrame(tick);
+    };
+    id = requestAnimationFrame(tick);
+    return () => cancelAnimationFrame(id);
+  }, [speed]);
+
+  const end = () => { s.current.x = null; s.current.hold = false; };
+
+  return (
+    <div className="geser" ref={box}
+      onPointerDown={(e) => {
+        s.current.moved = false;
+        if (e.pointerType !== 'mouse') return;
+        Object.assign(s.current, { hold: true, x: e.clientX, left: box.current.scrollLeft });
+      }}
+      onPointerMove={(e) => {
+        const o = s.current, el = box.current;
+        if (o.x === null) return;
+        const dx = e.clientX - o.x;
+        if (Math.abs(dx) > 5 && !o.moved) { o.moved = true; el.setPointerCapture(e.pointerId); }
+        const half = el.scrollWidth / 2;
+        el.scrollLeft = (((o.left - dx) % half) + half) % half;
+      }}
+      onPointerUp={end}
+      onPointerEnter={(e) => { if (e.pointerType === 'mouse') s.current.hover = true; }}
+      onPointerLeave={() => { s.current.hover = false; end(); }}
+      onTouchStart={() => { s.current.hold = true; }}
+      onTouchEnd={end}
+      onTouchCancel={end}
+      onDragStart={(e) => e.preventDefault()}
+      onClickCapture={(e) => { if (s.current.moved) e.preventDefault(); }}
+    >
+      {children}
+    </div>
+  );
+}
