@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" shape-rendering="crispEdges">
+  <rect width="16" height="16" rx="3" fill="#0e0e0e"/>
+  <!-- bayangan abu -->
+  <path fill="#666" d="M5 4h7v2H5zM5 6h2v6H5zM11 6h2v2h-2zM7 8h5v2H7zM11 10h2v2h-2zM5 12h7v2H5z"/>
+  <!-- huruf B putih -->
+  <path fill="#fff" d="M4 3h7v2H4zM4 5h2v6H4zM10 5h2v2h-2zM6 7h5v2H6zM10 9h2v2h-2zM4 11h7v2H4z"/>
+</svg>

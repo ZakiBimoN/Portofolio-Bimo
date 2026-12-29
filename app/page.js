@@ -7,6 +7,7 @@ import Muncul from '../components/Muncul';
 import { supabase } from '../lib/supabase';
 import { profile as me } from '../lib/profile';
 import Latar from '../components/Latar';
+import BugHunt from '../components/BugHunt';
 
 export const dynamic = 'force-dynamic';
 
@@ -30,7 +31,10 @@ export default async function Home() {
       <nav>
         <b>{me.initials}</b>
         <div><a href="#home">Home</a><a href="#career">Career</a><a href="#portfolio">Portofolio</a><a href="#contact">Contact</a></div>
-        <a className="ig" href={me.instagram}>◎ Instagram</a>
+        <a className="ig" href={me.instagram} target="_blank" rel="noreferrer">
+          <img src="https://cdn.jsdelivr.net/npm/simple-icons@13.0.0/icons/instagram.svg" alt="Instagram" width={16} height={16} />
+          @za_k_bimm
+        </a>
       </nav>
       <main>
         <header id="home">
@@ -87,10 +91,31 @@ export default async function Home() {
             ))}
           </Geser>
 
+          <small>Kemampuan</small>
+          <h2 className="pixel">SOFT SKILL</h2>
+          <div className="skills">
+            {[
+              ['💡', 'Problem Solving', 'Mencari akar masalah, lalu mencoba solusinya satu per satu.'],
+              ['🤝', 'Kerja Tim', 'Terbuka pada masukan dan siap membantu rekan satu tim.'],
+              ['💬', 'Komunikasi', 'Menjelaskan sesuatu dengan bahasa yang mudah dipahami.'],
+              ['🎨', 'Kreativitas', 'Menuangkan ide lewat desain, kode, dan lukisan.'],
+              ['⏱️', 'Manajemen Waktu', 'Membagi waktu antara kuliah, kerja, dan usaha.'],
+              ['🚀', 'Mau Belajar', 'Senang mencoba hal baru dan punya keinginan untuk terus berkembang.'],
+            ].map(([ikon, judul, isi]) => (
+              <div className="skill" key={judul}>
+                <span>{ikon}</span>
+                <h3>{judul}</h3>
+                <p>{isi}</p>
+              </div>
+            ))}
+          </div>
+
           <small>Selected work</small>
           <h2 className="pixel">PROJECT</h2>
           <Projects work={work} />
         </section>
+
+        <BugHunt />
 
         <Comments />
 
