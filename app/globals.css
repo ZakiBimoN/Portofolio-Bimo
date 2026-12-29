@@ -210,4 +210,4 @@ form button { padding: 12px 28px; border: 0; border-radius: 8px; background: #ec
 .kartu .label { left: 8px; bottom: 8px; padding: 4px 12px; border-radius: 20px; background: #111e; border: 1px solid #ffc933; color: #ffc933; box-shadow: 0 4px 12px #0008; }
 
 .hitung { margin-top: 8px; text-align: right; font-size: 12px; }
-main .hitung.penuh, main .batas { color: #ef0909; font-weight: 600; }
+main .hitung.penuh, main .batas { color: #da2c2c; font-weight: 600; }
