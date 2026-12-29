@@ -2,8 +2,6 @@
 import { useRef, useState } from 'react';
 import Geser from './Geser';
 
-const bg = (p) => (p.image ? { backgroundImage: `url("${p.image}")` } : undefined);
-
 export default function Projects({ work }) {
   const [p, setP] = useState(null);
   const box = useRef(null);
@@ -15,13 +13,22 @@ export default function Projects({ work }) {
   };
 
   return (
-    <>
+    <div className="proyek">
       <Geser speed={0.8}>
         {[...work, ...work].map((item, i) => (
-          <button type="button" className="card" key={i} onClick={(e) => open(e, item)}>
-            <span className="thumb" style={bg(item)} />
-            <b>{item.title}</b>
-            <span className="desc">{item.description}</span>
+          <button type="button" className="kartu" key={i} onClick={(e) => open(e, item)}>
+            <span className="gambar">
+              {item.image
+                ? <img src={item.image} alt="" draggable={false} />
+                : <span className="kosong pixel">{item.title.slice(0, 1)}</span>}
+              {item.category && <span className="label">{item.category}</span>}
+            </span>
+            <b className="judul">{item.title}</b>
+            <span className="ringkas">{item.description}</span>
+            <span className="chips">
+              {(item.tech || '').split(',').filter(Boolean).slice(0, 3).map((t) => <span key={t}>{t.trim()}</span>)}
+            </span>
+            <span className="lihat pixel">LIHAT DETAIL ▶</span>
           </button>
         ))}
       </Geser>
@@ -40,6 +47,6 @@ export default function Projects({ work }) {
           </div>
         )}
       </dialog>
-    </>
+    </div>
   );
 }
