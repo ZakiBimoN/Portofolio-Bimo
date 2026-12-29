@@ -2,10 +2,14 @@
 import { useEffect, useRef, useState } from 'react';
 import { supabase } from '../lib/supabase';
 
+const MAKS = 94;
+
 export default function Comments() {
   const [list, setList] = useState([]);
   const [error, setError] = useState('');
+  const [teks, setTeks] = useState('');
   const rail = useRef(null), start = useRef(null);
+  const penuh = teks.length >= MAKS;
 
   const load = async () => {
     const { data } = await supabase.from('comments').select().order('id', { ascending: false }).limit(30);
@@ -18,11 +22,12 @@ export default function Comments() {
     const form = e.target, f = new FormData(form);
     const res = await supabase.from('comments').insert({
       name: f.get('anon') ? 'Guest' : f.get('name').trim() || 'Guest',
-      body: f.get('body').trim(),
+      body: teks.trim(),
     });
     setError(res.error ? 'Komentar gagal dikirim. Coba lagi.' : '');
     if (!res.error) {
       form.reset();
+      setTeks('');
       load();
       window.dispatchEvent(new Event('komentar-baru'));
     }
@@ -46,11 +51,14 @@ export default function Comments() {
         {!list.length && <p>Belum ada komentar. Tulis yang pertama.</p>}
       </div>
       <form onSubmit={send}>
-        <input name="body" placeholder="Tulis komentar" aria-label="Komentar" maxLength={200} required />
+        <input name="body" value={teks} onChange={(e) => setTeks(e.target.value)}
+          placeholder="Tulis komentar" aria-label="Komentar" maxLength={MAKS} required />
         <input name="name" placeholder="Nama" aria-label="Nama" maxLength={40} />
         <label><input type="checkbox" name="anon" /> Anonim</label>
         <button aria-label="Kirim komentar">→</button>
       </form>
+      <p className={penuh ? 'hitung penuh' : 'hitung'}>{teks.length}/{MAKS}</p>
+      {penuh && <p className="batas" role="status">⚠ Batas 94 karakter sudah tercapai.</p>}
       {error && <p role="alert">{error}</p>}
     </section>
   );
