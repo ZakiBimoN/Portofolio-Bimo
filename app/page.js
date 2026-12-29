@@ -50,7 +50,10 @@ export default async function Home() {
         <section className="center">
           <small>Tentang</small>
           <h2 className="pixel">About Me</h2>
-          <p>Saya tertarik dalam dunia teknologi dan kreativitas. Lewat pemrograman, saya menikmati proses membangun website yang fungsional dan mudah digunakan. Lewat Haveavision.brand, saya menuangkan ide dan warna dalam lukisan di atas pakaian. Keduanya mengajarkan saya untuk teliti, berani mencoba, dan terus berkembang, karena setiap karya punya cerita dan identitas di baliknya.</p>
+          <p>Saya memiliki ketertarikan pada teknologi, pengembangan web, dan dunia kreatif. Dalam bidang teknologi, saya berfokus membangun website dengan fitur yang fungsional, tampilan yang menarik, serta pengalaman pengguna yang mudah dipahami. 
+             Saya terbiasa mengeksplorasi teknologi, menyelesaikan permasalahan, dan mengembangkan solusi melalui berbagai proyek. 
+             Di sisi lain, melalui Haveavision.brand, saya menyalurkan kreativitas di bidang fashion dengan menuangkan ide dan konsep visual melalui seni lukis pada pakaian. 
+             Perpaduan kedua bidang ini membentuk saya menjadi pribadi yang teliti, kreatif, terbuka terhadap hal baru, dan selalu berusaha menghasilkan karya yang memiliki fungsi, karakter, serta nilai tersendiri.</p>
           <a className="button" href="/cv.pdf" download>↓ Download CV</a>
           <div className="doodle">☁</div>
           <div className="polaroids" tabIndex={0}>
@@ -95,12 +98,12 @@ export default async function Home() {
           <h2 className="pixel">SOFT SKILL</h2>
           <div className="skills">
             {[
-              ['💡', 'Problem Solving', 'Mencari akar masalah, lalu mencoba solusinya satu per satu.'],
-              ['🤝', 'Kerja Tim', 'Terbuka pada masukan dan siap membantu rekan satu tim.'],
-              ['💬', 'Komunikasi', 'Menjelaskan sesuatu dengan bahasa yang mudah dipahami.'],
-              ['🎨', 'Kreativitas', 'Menuangkan ide lewat desain, kode, dan lukisan.'],
-              ['⏱️', 'Manajemen Waktu', 'Membagi waktu antara kuliah, kerja, dan usaha.'],
-              ['🚀', 'Mau Belajar', 'Senang mencoba hal baru dan punya keinginan untuk terus berkembang.'],
+              ['💡', 'Problem Solving', 'Mampu menganalisis permasalahan dalam pengembangan aplikasi, mengidentifikasi penyebab error, serta mencari solusi yang tepat agar sistem berjalan sesuai kebutuhan.'],
+              ['🤝', 'Team Work', 'Mampu bekerja sama dengan tim, terbuka terhadap masukan, serta menyesuaikan proses pengembangan dengan kebutuhan dan tujuan bersama.'],
+              ['💬', 'Komunikasi', 'Mampu memahami kebutuhan pengguna, berdiskusi mengenai pengembangan fitur, serta menyampaikan informasi teknis dengan jelas dan mudah dipahami.'],
+              ['🎨', 'Kreativitas', 'Memiliki ketertarikan dalam merancang tampilan dan mengembangkan fitur aplikasi yang fungsional, menarik, serta memberikan pengalaman penggunaan yang baik.'],
+              ['⏱️', 'Manajemen Waktu', 'Mampu mengatur prioritas pekerjaan, membagi waktu antara tanggung jawab akademik dan proyek pengembangan, serta menjaga progres agar sesuai target.'],
+              ['🚀', 'Mau Belajar', 'Memiliki inisiatif untuk mempelajari teknologi baru melalui praktik langsung, mengeksplorasi solusi teknis, dan mengembangkan kemampuan mengikuti kebutuhan proyek.'],
             ].map(([ikon, judul, isi]) => (
               <div className="skill" key={judul}>
                 <span>{ikon}</span>
