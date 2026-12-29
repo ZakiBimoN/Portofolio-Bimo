@@ -51,7 +51,7 @@ export default async function Home() {
           <small>Tentang</small>
           <h2 className="pixel">About Me</h2>
           <p>Saya memiliki ketertarikan pada teknologi, pengembangan web, dan dunia kreatif. Dalam bidang teknologi, saya berfokus membangun website dengan fitur yang fungsional, tampilan yang menarik, serta pengalaman pengguna yang mudah dipahami. 
-             Saya terbiasa mengeksplorasi teknologi, menyelesaikan permasalahan, dan mengembangkan solusi melalui berbagai proyek. 
+             Saya terbiasa mengeksplorasi teknologi, menyelesaikan permasalahan, dan mengembangkan solusi melalui berbagai project. 
              Di sisi lain, melalui Haveavision.brand, saya menyalurkan kreativitas di bidang fashion dengan menuangkan ide dan konsep visual melalui seni lukis pada pakaian. 
              Perpaduan kedua bidang ini membentuk saya menjadi pribadi yang teliti, kreatif, terbuka terhadap hal baru, dan selalu berusaha menghasilkan karya yang memiliki fungsi, karakter, serta nilai tersendiri.</p>
           <a className="button" href="/cv.pdf" download>↓ Download CV</a>
@@ -102,8 +102,8 @@ export default async function Home() {
               ['🤝', 'Team Work', 'Mampu bekerja sama dengan tim, terbuka terhadap masukan, serta menyesuaikan proses pengembangan dengan kebutuhan dan tujuan bersama.'],
               ['💬', 'Komunikasi', 'Mampu memahami kebutuhan pengguna, berdiskusi mengenai pengembangan fitur, serta menyampaikan informasi teknis dengan jelas dan mudah dipahami.'],
               ['🎨', 'Kreativitas', 'Memiliki ketertarikan dalam merancang tampilan dan mengembangkan fitur aplikasi yang fungsional, menarik, serta memberikan pengalaman penggunaan yang baik.'],
-              ['⏱️', 'Manajemen Waktu', 'Mampu mengatur prioritas pekerjaan, membagi waktu antara tanggung jawab akademik dan proyek pengembangan, serta menjaga progres agar sesuai target.'],
-              ['🚀', 'Mau Belajar', 'Memiliki inisiatif untuk mempelajari teknologi baru melalui praktik langsung, mengeksplorasi solusi teknis, dan mengembangkan kemampuan mengikuti kebutuhan proyek.'],
+              ['⏱️', 'Manajemen Waktu', 'Mampu mengatur prioritas pekerjaan, membagi waktu antara tanggung jawab akademik dan project pengembangan, serta menjaga progres agar sesuai target.'],
+              ['🚀', 'Mau Belajar', 'Memiliki inisiatif untuk mempelajari teknologi baru melalui praktik langsung, mengeksplorasi solusi teknis, dan mengembangkan kemampuan mengikuti kebutuhan project.'],
             ].map(([ikon, judul, isi]) => (
               <div className="skill" key={judul}>
                 <span>{ikon}</span>
