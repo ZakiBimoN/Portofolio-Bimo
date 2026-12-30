@@ -94,16 +94,20 @@ export default async function Home() {
             ))}
           </Geser>
 
+          <small>Selected work</small>
+          <h2 className="pixel">PROJECT</h2>
+          <Projects work={work} />
+
           <small>Kemampuan</small>
           <h2 className="pixel">SOFT SKILL</h2>
           <div className="skills">
             {[
-              ['💡', 'Problem Solving', 'Mampu menganalisis permasalahan dalam pengembangan aplikasi, mengidentifikasi penyebab error, serta mencari solusi yang tepat agar sistem berjalan sesuai kebutuhan.'],
-              ['🤝', 'Team Work', 'Mampu bekerja sama dengan tim, terbuka terhadap masukan, serta menyesuaikan proses pengembangan dengan kebutuhan dan tujuan bersama.'],
-              ['💬', 'Komunikasi', 'Mampu memahami kebutuhan pengguna, berdiskusi mengenai pengembangan fitur, serta menyampaikan informasi teknis dengan jelas dan mudah dipahami.'],
-              ['🎨', 'Kreativitas', 'Memiliki ketertarikan dalam merancang tampilan dan mengembangkan fitur aplikasi yang fungsional, menarik, serta memberikan pengalaman penggunaan yang baik.'],
-              ['⏱️', 'Manajemen Waktu', 'Mampu mengatur prioritas pekerjaan, membagi waktu antara tanggung jawab akademik dan project pengembangan, serta menjaga progres agar sesuai target.'],
-              ['🚀', 'Mau Belajar', 'Memiliki inisiatif untuk mempelajari teknologi baru melalui praktik langsung, mengeksplorasi solusi teknis, dan mengembangkan kemampuan mengikuti kebutuhan project.'],
+              ['💡', 'Problem Solving', 'Mencari akar masalah, lalu mencoba solusinya satu per satu.'],
+              ['🤝', 'Kerja Tim', 'Terbuka pada masukan dan siap membantu rekan satu tim.'],
+              ['💬', 'Komunikasi', 'Menjelaskan sesuatu dengan bahasa yang mudah dipahami.'],
+              ['🎨', 'Kreativitas', 'Menuangkan ide lewat desain, kode, dan lukisan.'],
+              ['⏱️', 'Manajemen Waktu', 'Membagi waktu antara kuliah, kerja, dan usaha.'],
+              ['🚀', 'Mau Belajar', 'Senang mencoba teknologi baru dan terus berkembang.'],
             ].map(([ikon, judul, isi]) => (
               <div className="skill" key={judul}>
                 <span>{ikon}</span>
@@ -112,10 +116,6 @@ export default async function Home() {
               </div>
             ))}
           </div>
-
-          <small>Selected work</small>
-          <h2 className="pixel">PROJECT</h2>
-          <Projects work={work} />
         </section>
 
         <BugHunt />
@@ -126,7 +126,11 @@ export default async function Home() {
           <div className="phone">
             <div className="screen"><small>{me.initials}</small><p>Hubungi saya lewat email</p><b>{me.email}</b></div>
             <div className="socials">
-              <a href={me.whatsapp}>WhatsApp</a><a href={me.instagram}>Instagram</a><a href={me.linkedin}>LinkedIn</a>
+              {[['GitHub', me.github, 'github'], ['Instagram', me.instagram, 'instagram'], ['LinkedIn', me.linkedin, 'linkedin']].map(([nama, url, ikon]) => (
+                <a key={nama} href={url} target="_blank" rel="noreferrer">
+                  <img src={`https://cdn.jsdelivr.net/npm/simple-icons@11.0.0/icons/${ikon}.svg`} alt="" width={16} height={16} /> {nama}
+                </a>
+              ))}
             </div>
             <a className="button orange" href={`mailto:${me.email}`}>✉ Contact Me</a>
           </div>
